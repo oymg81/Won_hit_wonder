@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Won Hit Wonder | Mobile App</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+
+  <!-- Presentation wrapper to look like a phone -->
+  <div class="presentation-wrapper">
+    <div class="phone-frame">
+      <div class="phone-notch"></div>
+      
+      <!-- APP CONTAINER -->
+      <div id="app-root" class="app-container">
+        
+        <!-- =========================
+             VIEW: LOGIN
+        ========================== -->
+        <div id="view-login" class="view active-view">
+          <div class="login-bg"></div>
+          <div class="login-content">
+            <div class="app-logo">
+              <i class="ph-fill ph-microphone-stage icon-glow"></i>
+            </div>
+            <h1 class="brand-title">Won Hit Wonder</h1>
+            <p class="brand-subtitle">The stage is yours.</p>
+            
+            <form id="login-form" class="auth-form">
+              <div class="input-group">
+                <i class="ph ph-envelope-simple"></i>
+                <input type="email" placeholder="Email or Phone number" value="user@example.com" required>
+              </div>
+              <div class="input-group">
+                <i class="ph ph-lock-key"></i>
+                <input type="password" placeholder="Password" value="password123" required>
+              </div>
+              
+              <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+            </form>
+            
+            <div class="auth-links">
+              <button type="button" onclick="navigateTo('view-forgot')" style="background:none;border:none;color:var(--text-muted);font-family:inherit;font-size:inherit;cursor:pointer;padding:0;">Forgot Password?</button>
+              <p>Don't have an account? <button type="button" onclick="navigateTo('view-register')" style="background:none;border:none;color:#60a5fa;font-family:inherit;font-size:inherit;font-weight:600;cursor:pointer;padding:0;">Register</button></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================
+             VIEW: REGISTER (Multi-Step)
+        ========================== -->
+        <div id="view-register" class="view">
+          <div class="login-bg"></div>
+          <div class="login-content" style="padding-top: 1rem; overflow-y: auto;">
+
+            <!-- Step Indicator -->
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem;">
+              <div id="step-dot-1" style="width:28px;height:28px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff;transition:all .3s;">1</div>
+              <div style="flex:1;height:2px;background:var(--border-color);border-radius:1px;overflow:hidden;">
+                <div id="step-line" style="width:0%;height:100%;background:var(--primary);transition:width .4s ease;"></div>
+              </div>
+              <div id="step-dot-2" style="width:28px;height:28px;border-radius:50%;background:var(--border-color);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:var(--text-muted);transition:all .3s;">2</div>
+            </div>
+
+            <!-- ── STEP 1: Personal Information ── -->
+            <div id="register-step-1">
+              <div class="app-logo" style="width:52px;height:52px;font-size:1.8rem;margin-bottom:1rem;">
+                <i class="ph-fill ph-user-plus icon-glow"></i>
+              </div>
+              <h1 class="brand-title" style="font-size:1.6rem;">Create Your Account</h1>
+              <p class="brand-subtitle" style="margin-bottom:1.5rem;">Enter your information below.</p>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.75rem;">
+                <div class="input-group">
+                  <i class="ph ph-user"></i>
+                  <input type="text" id="reg-firstname" placeholder="First name" required style="padding-left:2.75rem;">
+                </div>
+                <div class="input-group">
+                  <i class="ph ph-user"></i>
+                  <input type="text" id="reg-lastname" placeholder="Last name" required style="padding-left:2.75rem;">
+                </div>
+              </div>
+
+              <div class="input-group" style="margin-bottom:.75rem;">
+                <i class="ph ph-calendar"></i>
+                <input type="date" id="reg-dob" required style="color:var(--text-muted);">
+              </div>
+
+              <div class="input-group" style="margin-bottom:.75rem;">
+                <i class="ph ph-envelope-simple"></i>
+                <input type="email" id="reg-email" placeholder="Email address" required>
+              </div>
+
+              <div class="input-group" style="margin-bottom:1.25rem;">
+                <i class="ph ph-phone"></i>
+                <input type="tel" id="reg-phone" placeholder="Phone number" required>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-block" onclick="goToStep2()">Next →</button>
+            </div>
+
+            <!-- ── STEP 2: Choose Password ── -->
+            <div id="register-step-2" style="display:none;">
+              <div class="app-logo" style="width:52px;height:52px;font-size:1.8rem;margin-bottom:1rem;">
+                <i class="ph-fill ph-lock-key icon-glow"></i>
+              </div>
+              <h1 class="brand-title" style="font-size:1.6rem;">Choose Password</h1>
+              <p class="brand-subtitle" style="margin-bottom:1.5rem;">Must meet complexity requirements.</p>
+
+              <div class="input-group" style="margin-bottom:.75rem;">
+                <i class="ph ph-lock-key"></i>
+                <input type="password" id="reg-password" placeholder="Password" oninput="checkPasswordStrength(this.value)">
+              </div>
+
+              <!-- Password Strength Indicator -->
+              <div style="margin-bottom:1rem;">
+                <div style="display:flex;gap:.3rem;margin-bottom:.5rem;">
+                  <div class="strength-bar" id="sb1" style="flex:1;height:4px;border-radius:2px;background:var(--border-color);transition:background .3s;"></div>
+                  <div class="strength-bar" id="sb2" style="flex:1;height:4px;border-radius:2px;background:var(--border-color);transition:background .3s;"></div>
+                  <div class="strength-bar" id="sb3" style="flex:1;height:4px;border-radius:2px;background:var(--border-color);transition:background .3s;"></div>
+                  <div class="strength-bar" id="sb4" style="flex:1;height:4px;border-radius:2px;background:var(--border-color);transition:background .3s;"></div>
+                </div>
+                <div id="strength-label" style="font-size:.78rem;color:var(--text-muted);">
+                  <span id="req-length" style="margin-right:.75rem;">● 8+ chars</span>
+                  <span id="req-upper">● Uppercase</span>
+                  <span style="margin:0 .75rem;" id="req-number">● Number</span>
+                  <span id="req-special">● Special (!@#)</span>
+                </div>
+              </div>
+
+              <div class="input-group" style="margin-bottom:1.25rem;">
+                <i class="ph ph-check-circle"></i>
+                <input type="password" id="reg-confirm" placeholder="Confirm Password">
+              </div>
+
+              <label style="display:flex;align-items:flex-start;gap:.6rem;font-size:.82rem;color:var(--text-muted);margin-bottom:1.25rem;cursor:pointer;">
+                <input type="checkbox" id="reg-terms" style="margin-top:.15rem;accent-color:var(--primary);">
+                I agree to the <a href="#" class="text-link highlight" style="font-size:.82rem;">Terms &amp; Conditions</a> and <a href="#" class="text-link highlight" style="font-size:.82rem;">Privacy Policy</a>
+              </label>
+
+              <div style="display:flex;gap:.75rem;">
+                <button type="button" class="btn btn-outline" style="flex:1;" onclick="goToStep1()">← Back</button>
+                <button type="button" id="reg-submit-btn" class="btn btn-primary" style="flex:2;" onclick="submitRegistration()">Create Account</button>
+              </div>
+            </div>
+
+            <div class="auth-links" style="margin-top:1.5rem;">
+              <p>Already have an account? <button type="button" onclick="navigateTo('view-login')" style="background:none;border:none;color:#60a5fa;font-family:inherit;font-size:inherit;font-weight:600;cursor:pointer;padding:0;">Sign In</button></p>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- =========================
+             VIEW: FORGOT PASSWORD
+        ========================== -->
+        <div id="view-forgot" class="view">
+          <div class="login-bg"></div>
+          <div class="login-content">
+            <div class="app-logo" style="width:52px;height:52px;font-size:1.8rem;margin-bottom:1rem;">
+              <i class="ph-fill ph-key icon-glow"></i>
+            </div>
+            <h1 class="brand-title" style="font-size:1.6rem;">Reset Password</h1>
+            <p class="brand-subtitle" style="margin-bottom:1.5rem;">Enter your email to receive a reset code.</p>
+            <div class="input-group" style="margin-bottom:1.25rem;">
+              <i class="ph ph-envelope-simple"></i>
+              <input type="email" id="forgot-email" placeholder="Email address">
+            </div>
+            <button type="button" class="btn btn-primary btn-block" onclick="showMobileToast('Reset code sent! Check your email.')">Send Reset Code</button>
+            <div class="auth-links" style="margin-top:1.5rem;">
+              <p>Remembered it? <button type="button" onclick="navigateTo('view-login')" style="background:none;border:none;color:#60a5fa;font-family:inherit;font-size:inherit;font-weight:600;cursor:pointer;padding:0;">Sign In</button></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================
+             VIEW: HOME (FEED)
+        ========================== -->
+        <div id="view-home" class="view">
+          <header class="app-header">
+            <div>
+              <h2 class="header-title">Active Contest</h2>
+              <span class="header-subtitle">🏆 Summer Hits 2024</span>
+            </div>
+            <img src="https://ui-avatars.com/api/?name=User&background=4361EE&color=fff" alt="Profile" class="avatar-sm">
+          </header>
+          
+          <div class="feed-container" id="feed-container">
+            <!-- Feed items injected via JS -->
+          </div>
+
+          <button class="fab-submit" onclick="navigateTo('view-submit')">
+            <i class="ph ph-plus"></i>
+          </button>
+        </div>
+
+        <!-- =========================
+             VIEW: SUBMIT
+        ========================== -->
+        <div id="view-submit" class="view">
+          <header class="app-header with-back">
+            <button class="icon-btn" onclick="navigateTo('view-home')">
+              <i class="ph ph-arrow-left"></i>
+            </button>
+            <h2 class="header-title">Submit Entry</h2>
+            <div style="width: 24px;"></div> <!-- Spacer -->
+          </header>
+          
+          <div class="scrollable-content padding-container">
+            <div class="upload-zone">
+              <div class="upload-icon">
+                <i class="ph ph-upload-simple"></i>
+              </div>
+              <h3>Upload Audio or Video</h3>
+              <p>MP3, WAV, MP4 up to 50MB</p>
+              <input type="file" id="file-upload" style="display: none;" accept="audio/*,video/*" onchange="handleFileSelect(this)">
+              <button class="btn btn-outline btn-sm mt-3" onclick="document.getElementById('file-upload').click()">Select File</button>
+            </div>
+            
+            <form class="submit-form mt-4">
+              <div class="form-group">
+                <label>Track Title</label>
+                <input type="text" id="submit-title" class="input-modern" placeholder="e.g. Midnight Vibes">
+              </div>
+              
+              <div class="form-group">
+                <label>Description</label>
+                <textarea id="submit-desc" class="input-modern" rows="3" placeholder="Tell us about this track..."></textarea>
+              </div>
+              
+              <div class="contest-banner">
+                <i class="ph-fill ph-trophy"></i>
+                <div>
+                  <strong>Submitting to</strong>
+                  <p>Summer Hits 2024</p>
+                </div>
+              </div>
+              
+              <button type="button" class="btn btn-primary btn-block mt-4" onclick="submitSuccess()">Publish Submission</button>
+              
+              <!-- Spacer for bottom nav -->
+              <div style="height: 100px;"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- =========================
+             VIEW: ALERTS
+        ========================== -->
+        <div id="view-alerts" class="view">
+          <header class="app-header">
+            <h2 class="header-title">Notifications</h2>
+          </header>
+          <div class="scrollable-content padding-container" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 70%; opacity: 0.5;">
+            <i class="ph ph-bell-slash" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+            <h3>No New Alerts</h3>
+            <p style="text-align: center;">You're all caught up! Check back later for contest updates.</p>
+          </div>
+        </div>
+
+        <!-- =========================
+             VIEW: DISCOVER
+        ========================== -->
+        <div id="view-discover" class="view">
+          <header class="app-header">
+            <h2 class="header-title">Discover</h2>
+          </header>
+          <div class="scrollable-content padding-container">
+            <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem;">
+              <div style="background: var(--surface-2); border-radius: 1rem; padding: 1rem; display: flex; align-items: center; gap: 1rem;">
+                <div style="width:48px;height:48px;border-radius:0.75rem;background:linear-gradient(135deg,#4361ee,#7209b7);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🎤</div>
+                <div><strong>Summer Hits 2024</strong><br><span style="font-size:0.8rem;color:var(--text-muted);">Pop / Electronic · 342 entries</span></div>
+              </div>
+              <div style="background: var(--surface-2); border-radius: 1rem; padding: 1rem; display: flex; align-items: center; gap: 1rem;">
+                <div style="width:48px;height:48px;border-radius:0.75rem;background:linear-gradient(135deg,#f72585,#7209b7);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🎧</div>
+                <div><strong>Underground Rap Battle</strong><br><span style="font-size:0.8rem;color:var(--text-muted);">Hip-Hop · 856 entries</span></div>
+              </div>
+              <div style="background: var(--surface-2); border-radius: 1rem; padding: 1rem; display: flex; align-items: center; gap: 1rem;">
+                <div style="width:48px;height:48px;border-radius:0.75rem;background:linear-gradient(135deg,#4cc9f0,#4361ee);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🎸</div>
+                <div><strong>Acoustic Soul Sessions</strong><br><span style="font-size:0.8rem;color:var(--text-muted);">R&B / Soul · 124 entries</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================
+             VIEW: PROFILE
+        ========================== -->
+        <div id="view-profile" class="view">
+          <header class="app-header">
+            <h2 class="header-title">My Profile</h2>
+          </header>
+          <div class="scrollable-content padding-container">
+            <div style="display: flex; flex-direction: column; align-items: center; padding: 1.5rem 0; gap: 0.5rem;">
+              <img src="https://ui-avatars.com/api/?name=You&background=4361EE&color=fff&size=80" style="width:80px;height:80px;border-radius:50%;border:3px solid var(--primary);">
+              <h3 style="margin: 0.5rem 0 0;">you_user</h3>
+              <span style="color:var(--text-muted);font-size:0.9rem;">🎵 Artist · Member since 2024</span>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; text-align: center; margin-bottom: 1.5rem;">
+              <div style="background:var(--surface-2);border-radius:0.75rem;padding:0.75rem;">
+                <strong style="font-size:1.2rem;">3</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">Entries</span>
+              </div>
+              <div style="background:var(--surface-2);border-radius:0.75rem;padding:0.75rem;">
+                <strong style="font-size:1.2rem;">128</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">Votes</span>
+              </div>
+              <div style="background:var(--surface-2);border-radius:0.75rem;padding:0.75rem;">
+                <strong style="font-size:1.2rem;">0</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">Wins</span>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-block" style="margin-top:0.5rem;">Edit Profile</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Navigation Bar (Hidden on Login) -->
+      <nav id="bottom-nav" class="bottom-nav hidden">
+        <a href="#" class="nav-item active" onclick="navigateTo('view-home', this)">
+          <i class="ph ph-house"></i>
+          <span>Home</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigateTo('view-discover', this)">
+          <i class="ph ph-magnifying-glass"></i>
+          <span>Discover</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigateTo('view-alerts', this)">
+          <i class="ph ph-bell"></i>
+          <span>Alerts</span>
+        </a>
+        <a href="#" class="nav-item" onclick="navigateTo('view-profile', this)">
+          <i class="ph ph-user"></i>
+          <span>Profile</span>
+        </a>
+      </nav>
+
+      <!-- Comment Bottom Sheet Modal -->
+      <div id="comment-modal" style="display: none; position: absolute; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000; flex-direction: column; justify-content: flex-end;">
+        <div style="background: var(--surface); padding: 1.5rem; border-radius: 1.5rem 1.5rem 0 0; display: flex; flex-direction: column; gap: 1rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="font-size: 1.1rem; margin: 0;">Comments</h3>
+            <button class="icon-btn" onclick="closeCommentModal()" style="color: var(--text-muted);"><i class="ph ph-x"></i></button>
+          </div>
+          <div id="comment-list" style="max-height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem;">
+            <!-- Dummy Comment -->
+            <div style="display: flex; gap: 0.5rem; align-items: flex-start;">
+              <img src="https://ui-avatars.com/api/?name=Fan&background=random" style="width:28px;height:28px;border-radius:50%;">
+              <div><strong style="color:var(--text-main);">music_fan:</strong> Fire track! 🔥🔥🔥</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.5rem;">
+            <input type="text" id="comment-input" class="input-modern" placeholder="Add a comment..." style="flex: 1; padding: 0.75rem; border-radius: 2rem;">
+            <button class="icon-btn" onclick="postComment()" style="background: var(--primary); color: white; border-radius: 50%; padding: 0.75rem; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;">
+              <i class="ph-fill ph-paper-plane-tilt"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      </div>
+
+      <!-- Three-Dot Action Sheet -->
+      <div id="action-sheet" class="action-sheet-backdrop">
+        <div class="action-sheet">
+          <div class="action-sheet-handle"></div>
+          <button class="action-sheet-item" onclick="closeActionSheet()">
+            <i class="ph ph-info"></i> View Details
+          </button>
+          <button class="action-sheet-item danger" onclick="closeActionSheet(); showMobileToast('Submission reported. Our team will review it.')">
+            <i class="ph ph-flag"></i> Report Submission
+          </button>
+          <button class="action-sheet-item" onclick="closeActionSheet(); showMobileToast('Saved to your bookmarks!')">
+            <i class="ph ph-bookmark-simple"></i> Save / Bookmark
+          </button>
+          <button class="action-sheet-item cancel" onclick="closeActionSheet()">
+            Cancel
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Toast -->
+      <div id="mobile-toast" class="mobile-toast">
+        <i class="ph ph-check-circle"></i>
+        <span id="mobile-toast-msg">Done!</span>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="mobile.js"></script>
+</body>
+</html>
