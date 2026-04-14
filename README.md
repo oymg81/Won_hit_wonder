@@ -1,5 +1,7 @@
 # 🎤 Won Hit Wonder
 
+Author: Oscar Mochizaki
+
 **Software Engineer MVP Project**
 A mobile-first music contest platform where users submit tracks, vote, and discover new talent.
 
