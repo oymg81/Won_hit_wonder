@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Won Hit Wonder | Admin Dashboard</title>
+  <meta name="description" content="Admin dashboard for Won Hit Wonder platform" />
+  
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="index.css" />
+  
+  <!-- Phosphor Icons for modern sleek icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+  
+  <!-- Main Grid Layout -->
+  <div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <i class="ph ph-microphone-stage"></i>
+          </div>
+          <h2>WHW Admin</h2>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li class="nav-item active" data-target="view-dashboard">
+            <a href="#" class="nav-link">
+              <i class="ph ph-squares-four"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item" data-target="view-users">
+            <a href="#" class="nav-link">
+              <i class="ph ph-users"></i>
+              <span>Users</span>
+            </a>
+          </li>
+          <li class="nav-item" data-target="view-contests">
+            <a href="#" class="nav-link">
+              <i class="ph ph-trophy"></i>
+              <span>Contests</span>
+            </a>
+          </li>
+          <li class="nav-item" data-target="view-reports">
+            <a href="#" class="nav-link">
+              <i class="ph ph-flag"></i>
+              <span>Reports</span>
+              <span class="badge">12</span>
+            </a>
+          </li>
+          <li class="nav-item" data-target="view-settings">
+            <a href="#" class="nav-link">
+              <i class="ph ph-gear"></i>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-profile">
+          <img src="https://ui-avatars.com/api/?name=Admin+User&background=4361EE&color=fff&rounded=true" alt="Admin" class="avatar" />
+          <div class="admin-info">
+            <span class="admin-name">System Admin</span>
+            <span class="admin-role">Superuser</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <!-- Top header -->
+      <header class="top-header">
+        <div class="search-bar">
+          <i class="ph ph-magnifying-glass"></i>
+          <input type="text" placeholder="Search users, contests, or submissions..." />
+        </div>
+        
+        <div class="header-actions">
+          <button class="icon-btn">
+            <i class="ph ph-bell"></i>
+            <span class="indicator"></span>
+          </button>
+          <button class="primary-btn" onclick="openModal('new-contest-modal')">
+            <i class="ph ph-plus"></i>
+            <span>New Contest</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard View -->
+      <div class="view-content active-view" id="view-dashboard">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Overview</h1>
+            <p class="page-subtitle">Welcome back! Here's what's happening on Won Hit Wonder today.</p>
+          </div>
+        </div>
+
+        <!-- Metrics Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon blue-glow">
+              <i class="ph ph-users-three"></i>
+            </div>
+            <div class="metric-details">
+              <span class="metric-label">Total Users</span>
+              <h3 class="metric-value">24,592</h3>
+            </div>
+            <div class="metric-trend positive">
+              <i class="ph ph-trend-up"></i>
+              <span>+12% vs last month</span>
+            </div>
+          </div>
+          
+          <div class="metric-card">
+            <div class="metric-icon purple-glow">
+              <i class="ph ph-video"></i>
+            </div>
+            <div class="metric-details">
+              <span class="metric-label">New Submissions</span>
+              <h3 class="metric-value">1,204</h3>
+            </div>
+            <div class="metric-trend positive">
+              <i class="ph ph-trend-up"></i>
+              <span>+5% vs last month</span>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon orange-glow">
+              <i class="ph ph-star"></i>
+            </div>
+            <div class="metric-details">
+              <span class="metric-label">Active Contests</span>
+              <h3 class="metric-value">4</h3>
+            </div>
+            <div class="metric-trend neutral">
+              <i class="ph ph-minus"></i>
+              <span>Same as last month</span>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon red-glow">
+              <i class="ph ph-flag"></i>
+            </div>
+            <div class="metric-details">
+              <span class="metric-label">Reported Submissions</span>
+              <h3 class="metric-value">12</h3>
+            </div>
+            <div class="metric-trend negative">
+              <i class="ph ph-trend-down"></i>
+              <span>Action required</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Column Layout for Tables -->
+        <div class="dashboard-tables">
+          <!-- Recent Contests -->
+          <div class="card table-card">
+            <div class="card-header">
+              <h3 class="card-title">Active Contests</h3>
+              <a href="#" class="view-all" onclick="switchView('view-contests')">View All</a>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Submissions</th>
+                    <th>Status</th>
+                    <th>Time Left</th>
+                  </tr>
+                </thead>
+                <tbody id="contests-table-body">
+                  <!-- JS Injected Content -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+      
+      <!-- Dummy Views for Navigation -->
+      <div class="view-content" id="view-users" style="display: none;">
+        <div class="page-header">
+          <h1 class="page-title">Users Management</h1>
+          <p class="page-subtitle">Manage registered artists and consumers.</p>
+        </div>
+        <div class="dashboard-tables" style="grid-template-columns: 1fr;">
+          <div class="card table-card">
+            <div class="card-header">
+              <h3 class="card-title">All Users</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Joined</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><div style="display:flex;align-items:center;gap:.75rem"><img src="https://ui-avatars.com/api/?name=Demo+Artist&background=4361EE&color=fff" style="width:32px;height:32px;border-radius:50%"> Demo Artist</div></td>
+                    <td>user@example.com</td>
+                    <td><span class="badge-status active">Consumer</span></td>
+                    <td>Apr 2024</td>
+                    <td><span class="status-badge active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td><div style="display:flex;align-items:center;gap:.75rem"><img src="https://ui-avatars.com/api/?name=johndoe+beats&background=random" style="width:32px;height:32px;border-radius:50%"> johndoe_beats</div></td>
+                    <td>johndoe@example.com</td>
+                    <td><span class="badge-status active">Consumer</span></td>
+                    <td>Mar 2024</td>
+                    <td><span class="status-badge active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td><div style="display:flex;align-items:center;gap:.75rem"><img src="https://ui-avatars.com/api/?name=dj+nexus&background=random" style="width:32px;height:32px;border-radius:50%"> dj_nexus</div></td>
+                    <td>dj.nexus@beats.io</td>
+                    <td><span class="badge-status active">Consumer</span></td>
+                    <td>Feb 2024</td>
+                    <td><span class="status-badge active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td><div style="display:flex;align-items:center;gap:.75rem"><img src="https://ui-avatars.com/api/?name=Admin+User&background=7209b7&color=fff" style="width:32px;height:32px;border-radius:50%"> Admin User</div></td>
+                    <td>admin@wonhitwonder.com</td>
+                    <td><span class="badge-status" style="background:rgba(114,9,183,0.15);color:#c77dff">Admin</span></td>
+                    <td>Jan 2024</td>
+                    <td><span class="status-badge active">Active</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="view-content" id="view-contests" style="display: none;">
+        <div class="page-header" style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <h1 class="page-title">Contests Manager</h1>
+            <p class="page-subtitle">Create, manage, and close contests.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openNewContestModal()"><i class="ph ph-plus"></i> New Contest</button>
+        </div>
+        <div class="dashboard-tables" style="grid-template-columns: 1fr;">
+          <div class="card table-card">
+            <div class="card-header"><h3 class="card-title">All Contests</h3></div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Contest</th>
+                    <th>Category</th>
+                    <th>Submissions</th>
+                    <th>Status</th>
+                    <th>Time Left</th>
+                  </tr>
+                </thead>
+                <tbody id="contests-full-table-body">
+                  <!-- Populated by renderContestsFull() -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="view-content" id="view-reports" style="display: none;">
+        <div class="page-header">
+          <h1 class="page-title">Moderation Center</h1>
+          <p class="page-subtitle">Review and manage reported submissions.</p>
+        </div>
+        
+        <div class="dashboard-tables" style="grid-template-columns: 1fr;">
+          <!-- Pending Reports Dedicated Table -->
+          <div class="card table-card">
+            <div class="card-header">
+              <h3 class="card-title">Pending Reports</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Submission</th>
+                    <th>Reported By</th>
+                    <th>Reason</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="reports-table-body">
+                  <!-- JS Injected Content -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="view-content" id="view-settings" style="display: none;">
+        <div class="page-header">
+          <h1 class="page-title">Platform Settings</h1>
+          <p class="page-subtitle">API keys, billing, and roles.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:800px;">
+          <div class="card" style="padding:1.5rem;">
+            <h3 style="margin-bottom:1rem;font-size:1rem;"><i class="ph ph-key"></i> API Configuration</h3>
+            <div style="margin-bottom:1rem;">
+              <label style="font-size:.85rem;color:var(--text-muted);display:block;margin-bottom:.4rem;">API Base URL</label>
+              <input type="text" value="http://localhost:3001/api" style="width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.65rem;color:var(--text-primary);font-size:.85rem;">
+            </div>
+            <div>
+              <label style="font-size:.85rem;color:var(--text-muted);display:block;margin-bottom:.4rem;">API Version</label>
+              <input type="text" value="1.0.0-alpha" style="width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.65rem;color:var(--text-muted);font-size:.85rem;" readonly>
+            </div>
+          </div>
+          <div class="card" style="padding:1.5rem;">
+            <h3 style="margin-bottom:1rem;font-size:1rem;"><i class="ph ph-shield-check"></i> Moderation Rules</h3>
+            <div style="display:flex;flex-direction:column;gap:.75rem;">
+              <label style="display:flex;justify-content:space-between;align-items:center;font-size:.9rem;">Auto-flag copyright <input type="checkbox" checked style="accent-color:var(--primary);"></label>
+              <label style="display:flex;justify-content:space-between;align-items:center;font-size:.9rem;">Email on new report <input type="checkbox" checked style="accent-color:var(--primary);"></label>
+              <label style="display:flex;justify-content:space-between;align-items:center;font-size:.9rem;">Allow video entries <input type="checkbox" checked style="accent-color:var(--primary);"></label>
+              <label style="display:flex;justify-content:space-between;align-items:center;font-size:.9rem;">Require approval <input type="checkbox" style="accent-color:var(--primary);"></label>
+            </div>
+          </div>
+          <div class="card" style="padding:1.5rem;grid-column:span 2;">
+            <h3 style="margin-bottom:1rem;font-size:1rem;"><i class="ph ph-database"></i> Data Status</h3>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;text-align:center;">
+              <div style="background:var(--bg-main);border-radius:8px;padding:1rem;">
+                <div style="font-size:1.5rem;font-weight:700;">In-Memory</div>
+                <div style="font-size:.8rem;color:var(--text-muted);">Storage Mode</div>
+              </div>
+              <div style="background:var(--bg-main);border-radius:8px;padding:1rem;">
+                <div style="font-size:1.5rem;font-weight:700;color:#10b981;">Online</div>
+                <div style="font-size:.8rem;color:var(--text-muted);">API Status</div>
+              </div>
+              <div style="background:var(--bg-main);border-radius:8px;padding:1rem;">
+                <div style="font-size:1.5rem;font-weight:700;">Phase 2</div>
+                <div style="font-size:.8rem;color:var(--text-muted);">PostgreSQL Migration</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Global Modal Infrastructure -->
+  <div class="modal-overlay" id="global-modal" style="display: none;">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal Title</h3>
+        <button class="icon-btn" onclick="closeModal()"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- JS Injected Modals -->
+      </div>
+      <div class="modal-footer" id="modal-footer">
+        <!-- JS Injected Actions -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-notification">
+    <i class="ph ph-check-circle"></i>
+    <span id="toast-msg">Success!</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
